@@ -1,0 +1,10 @@
+{
+  "name": "perfect-mom",
+  "version": "1.0.0",
+  "description": "PERFECT MOM™ — A fast, satirical 5-minute morning survival game inspired by the film Her.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}
