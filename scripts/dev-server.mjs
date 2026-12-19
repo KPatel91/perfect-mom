@@ -5,6 +5,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
 const PORT = Number(process.env.PORT || 4173);
 
 const MIME = {
@@ -23,9 +24,9 @@ const server = http.createServer(async (req, res) => {
   try {
     const reqPath = (req.url || '/').split('?')[0];
     const cleanPath = path.normalize(reqPath === '/' ? '/index.html' : reqPath).replace(/^(\.\.[/\\])+/, '');
-    const fullPath = path.join(__dirname, cleanPath);
+    const fullPath = path.join(ROOT, cleanPath);
 
-    if (!fullPath.startsWith(__dirname)) {
+    if (!fullPath.startsWith(ROOT)) {
       res.writeHead(403);
       res.end('Forbidden');
       return;
@@ -38,7 +39,7 @@ const server = http.createServer(async (req, res) => {
       'Cache-Control': 'no-cache',
     });
     res.end(data);
-  } catch (err) {
+  } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not Found');
   }
