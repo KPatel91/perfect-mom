@@ -35,12 +35,12 @@ export function renderTitle(container, api) {
 
         <div class="title-pitch-row">
           <div class="pitch-chip">
-            <span class="pitch-emoji">🥣</span>
-            Feed Kids<br/>(Risk Sugar!)
+            <span class="pitch-emoji">🏠</span>
+            Run The House<br/>(Overcooked!)
           </div>
           <div class="pitch-chip">
-            <span class="pitch-emoji">🎒</span>
-            Pack Bags<br/>&amp; Wrangle
+            <span class="pitch-emoji">📱</span>
+            Cut Corners?<br/>iPad vs. Pts
           </div>
           <div class="pitch-chip">
             <span class="pitch-emoji">☕</span>

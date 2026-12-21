@@ -1,5 +1,5 @@
 import { state, meta, saveMeta, d } from '../state.js';
-import { pickArchetype, STICKER_DEFS } from '../data/content.js';
+import { pickArchetype, STICKER_DEFS, ARCHETYPES } from '../data/content.js';
 import { kidSVG, brendaSVG } from '../art.js';
 import { sfx } from '../audio.js';
 
@@ -113,7 +113,7 @@ export function renderReport(container, api) {
           🔄 PLAY ANOTHER MORNING (NEW CHAOS!)
         </button>
         <button id="btn-home" class="btn btn-soft" type="button">
-          🏠 Back to Title (${meta.archetypes.length}/6 Ranks Unlocked)
+          🏠 Back to Title (${meta.archetypes.length}/${ARCHETYPES.length} Ranks Unlocked)
         </button>
       </div>
     </div>

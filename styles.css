@@ -1104,6 +1104,413 @@ html, body {
   font-weight: 700;
 }
 
+/* ================= 2.5D DOLLHOUSE OVERCOOKED ENGINE ================= */
+.dollhouse-scene {
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+
+.morning-goals-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.goal-chip {
+  background: var(--bg-card);
+  border: 2px solid var(--ink);
+  border-radius: 11px;
+  padding: 4px 4px;
+  text-align: center;
+  font-size: 0.67rem;
+  font-weight: 900;
+  line-height: 1.15;
+  box-shadow: 0 2px 0 var(--ink);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.goal-chip.done {
+  background: var(--sage-soft);
+  border-color: #166534;
+  color: #14532D;
+}
+
+.goal-chip.ready-go {
+  background: var(--butter);
+  border-color: var(--coral);
+  animation: pulseGoal 0.65s infinite alternate;
+}
+
+@keyframes pulseGoal {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+.dollhouse-frame {
+  position: relative;
+  flex: 1;
+  min-height: 365px;
+  background: #6B4F4B;
+  border: 3px solid var(--ink);
+  border-radius: 22px;
+  padding: 6px;
+  box-shadow: var(--shadow-hard), inset 0 3px 0 rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dollhouse-grid {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.room-tile {
+  position: relative;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5px 7px 6px;
+  text-align: left;
+  box-shadow: inset 0 18px 0 rgba(255, 250, 240, 0.72), inset 0 -4px 0 rgba(44, 33, 37, 0.12);
+  transition: transform 0.08s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.room-tile:active {
+  transform: scale(0.98);
+}
+
+.room-kitchen { background: linear-gradient(180deg, #DCF3E8 0%, #C6E8D8 100%); }
+.room-table   { background: linear-gradient(180deg, #FFF0D4 0%, #F8DFB4 100%); }
+.room-sofa    { background: linear-gradient(180deg, #FFE4DC 0%, #F7CDC1 100%); }
+.room-hallway { background: linear-gradient(180deg, #EFE5DC 0%, #DECBB9 100%); }
+.room-stairs  { background: linear-gradient(180deg, #EDE7FA 0%, #DDD3F5 100%); }
+.room-door    { background: linear-gradient(180deg, #E2F2E5 0%, #C7E4CE 100%); }
+
+.room-tile.mom-target {
+  border-color: var(--coral);
+  box-shadow: inset 0 18px 0 rgba(255, 250, 240, 0.8), 0 0 0 2px rgba(232, 93, 74, 0.45);
+}
+
+.room-tile.has-crisis {
+  border-color: var(--danger);
+  animation: crisisBorder 0.55s infinite alternate;
+}
+
+.room-tile.door-unlocked {
+  border-color: #16A34A;
+  box-shadow: inset 0 18px 0 rgba(255, 250, 240, 0.8), 0 0 0 3px rgba(34, 197, 94, 0.45);
+}
+
+@keyframes crisisBorder {
+  from { box-shadow: inset 0 18px 0 rgba(255, 235, 235, 0.9), 0 0 0 1px rgba(217, 56, 56, 0.35); }
+  to   { box-shadow: inset 0 18px 0 rgba(254, 202, 202, 0.95), 0 0 0 3px rgba(217, 56, 56, 0.7); }
+}
+
+.room-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  z-index: 3;
+}
+
+.room-name {
+  font-size: 0.65rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.room-status-pill {
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: #FFFDF9;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.room-status-pill.done {
+  background: #A7F3D0;
+}
+
+.room-status-pill.decay {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.room-status-pill.urgent {
+  background: var(--danger);
+  color: #FFF;
+  animation: hyperJitter 0.3s infinite;
+}
+
+.room-status-pill.coffee {
+  background: #FDE68A;
+  color: #78350F;
+}
+
+.room-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 2;
+}
+
+.room-prop-svg {
+  width: 100%;
+  max-width: 118px;
+  height: auto;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.room-subline {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: rgba(255, 253, 249, 0.9);
+  border: 1.5px solid rgba(44, 33, 37, 0.3);
+  border-radius: 8px;
+  padding: 2px 6px;
+  text-align: center;
+  line-height: 1.15;
+  z-index: 4;
+  max-width: 100%;
+}
+
+.room-progress-bar {
+  width: 100%;
+  height: 7px;
+  background: rgba(44, 33, 37, 0.16);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 3px;
+  z-index: 4;
+}
+
+.room-progress-fill {
+  height: 100%;
+  background: var(--sage);
+  transition: width 0.08s linear;
+}
+
+.room-progress-fill.decaying {
+  background: #F59E0B;
+}
+
+/* Crisis fuse badge inside room */
+.crisis-chip {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  background: var(--danger);
+  color: #FFF;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 2px 7px;
+  font-size: 0.66rem;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 var(--ink);
+  pointer-events: none;
+}
+
+/* Actors layer above the 6 rooms (Mom + Leo + Maya + Toby) */
+.dollhouse-actors {
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.dh-actor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: left, top;
+}
+
+.dh-mom-actor {
+  z-index: 20;
+}
+
+.dh-mom-actor.walking svg {
+  animation: momWaddle 0.24s infinite alternate ease-in-out;
+}
+
+@keyframes momWaddle {
+  from { transform: translateY(0) rotate(-5deg); }
+  to   { transform: translateY(-4px) rotate(5deg); }
+}
+
+.mom-carry-pill {
+  position: absolute;
+  right: -12px;
+  top: 14px;
+  background: var(--butter);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 1px 5px;
+  font-size: 0.78rem;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.mom-work-ring {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #FFF7EE;
+  border: 2px solid #FFF;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.64rem;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.dh-kid-actor {
+  z-index: 16;
+  transition: left 0.55s cubic-bezier(0.34, 1.2, 0.64, 1), top 0.55s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.dh-kid-actor.hyper-bounce svg {
+  animation: hyperJitter 0.22s infinite;
+}
+
+.dh-kid-tag {
+  font-size: 0.58rem;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0px 5px;
+  margin-bottom: -4px;
+  white-space: nowrap;
+}
+
+.dh-toby-actor {
+  z-index: 14;
+}
+
+/* Bottom Decision / Shortcut Dock */
+.house-dock {
+  background: var(--bg-warm);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 8px 9px;
+  box-shadow: var(--shadow-hard-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dock-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.dock-btn-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.dock-btn-row.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.dock-choice-btn {
+  background: var(--bg-card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 6px 7px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  text-align: left;
+  box-shadow: 0 2px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform 0.08s;
+}
+
+.dock-choice-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.dock-choice-btn.sin-shortcut {
+  background: #FFF1F2;
+  border-color: var(--coral);
+}
+
+.dock-choice-btn.virtue {
+  background: var(--sage-soft);
+}
+
+.dock-choice-btn.peace {
+  background: var(--lilac-soft);
+}
+
+.dock-choice-head {
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.dock-choice-sub {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  line-height: 1.15;
+}
+
+.ipad-banner-active {
+  background: #DBEAFE;
+  border: 2px solid #1D4ED8;
+  border-radius: 11px;
+  padding: 6px 10px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #1E3A8A;
+  text-align: center;
+}
+
 .toby-popup {
   position: absolute;
   inset: 14px 12px auto 12px;

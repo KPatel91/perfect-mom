@@ -28,7 +28,7 @@ export function renderPhotoOp(container, api) {
   container.innerHTML = `
     <div class="scene-pad">
       <div class="scene-header">
-        <div class="act-kicker">ACT V • FINAL BOSS</div>
+        <div class="act-kicker">ACT III • FINAL BOSS</div>
         <h2 class="scene-title">One Cute Photo, Please!</h2>
         <p class="scene-sub">Tap 📸 when both kids smile &amp; Brenda isn’t photobombing!</p>
       </div>

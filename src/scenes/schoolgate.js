@@ -3,18 +3,27 @@ import { PTA_ENCOUNTERS, TEACHER_ENCOUNTERS, WHATSAPP_STORMS } from '../data/con
 import { brendaSVG, teacherSVG } from '../art.js';
 import { sfx } from '../audio.js';
 
-function pickOne(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
+function pickSmartEncounter(pool) {
+  const matched = pool.filter((e) => typeof e.when === 'function' && e.when(state));
+  if (matched.length > 0) {
+    return matched[Math.floor(Math.random() * matched.length)];
+  }
+  const general = pool.filter((e) => !e.when);
+  return general[Math.floor(Math.random() * general.length)];
+}
+
+function shuffled(arr) {
+  return arr.slice().sort(() => Math.random() - 0.5);
 }
 
 export function renderSchoolGate(container, api) {
-  api.setClock('8:28 AM');
+  api.setClock('8:30 AM');
   const cleanups = [];
 
   const rounds = [
-    { type: 'npc', data: pickOne(PTA_ENCOUNTERS), stepLabel: 'Encounter 1 of 3 • PTA Ambush' },
-    { type: 'npc', data: pickOne(TEACHER_ENCOUNTERS), stepLabel: 'Encounter 2 of 3 • Classroom Door' },
-    { type: 'whatsapp', data: pickOne(WHATSAPP_STORMS), stepLabel: 'Encounter 3 of 3 • Phone Vibrates!' },
+    { type: 'npc', data: pickSmartEncounter(PTA_ENCOUNTERS), stepLabel: 'Encounter 1 of 3 • PTA Ambush' },
+    { type: 'npc', data: pickSmartEncounter(TEACHER_ENCOUNTERS), stepLabel: 'Encounter 2 of 3 • Classroom Door' },
+    { type: 'whatsapp', data: WHATSAPP_STORMS[Math.floor(Math.random() * WHATSAPP_STORMS.length)], stepLabel: 'Encounter 3 of 3 • Phone Vibrates!' },
   ];
 
   let idx = 0;
@@ -24,7 +33,7 @@ export function renderSchoolGate(container, api) {
     if (!round) {
       api.transitionTo('photoop', {
         time: '8:42 AM',
-        act: 'ACT V • FINAL BOSS',
+        act: 'ACT III • FINAL BOSS',
         title: 'The #Blessed Gate Photo',
         art: `<div style="font-size:3.2rem;line-height:1;">📸✨</div>`,
         quip: d(
@@ -44,7 +53,8 @@ export function renderSchoolGate(container, api) {
   function renderNpcEncounter(round) {
     const enc = round.data;
     const avatarHtml = enc.avatar === 'brenda' ? brendaSVG(62) : teacherSVG(62);
-    api.narrate(d(`${enc.speaker} approaches with passive-aggressive energy! Pick your reply.`), 'neutral');
+    const choices = shuffled(enc.choices);
+    api.narrate(d(`${enc.speaker} corners you at the gate! Choose your response—no hints this time!`), 'neutral');
 
     container.innerHTML = `
       <div class="scene-pad">
@@ -64,12 +74,11 @@ export function renderSchoolGate(container, api) {
         </div>
 
         <div id="gate-choices" class="reply-list">
-          ${enc.choices
+          ${choices
             .map(
               (ch, i) => `
             <button class="btn reply-btn" data-choice="${i}" type="button">
               <span>${d(ch.text)}</span>
-              <span class="reply-vibe">${d(ch.vibe)}</span>
             </button>
           `
             )
@@ -82,7 +91,7 @@ export function renderSchoolGate(container, api) {
 
     container.querySelectorAll('[data-choice]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const ch = enc.choices[Number(btn.dataset.choice)];
+        const ch = choices[Number(btn.dataset.choice)];
         applySocialChoice(ch, enc.speaker);
       });
     });
@@ -90,7 +99,8 @@ export function renderSchoolGate(container, api) {
 
   function renderWhatsAppRound(round) {
     const storm = round.data;
-    api.setClock('8:35 AM');
+    const choices = shuffled(storm.choices);
+    api.setClock('8:36 AM');
     api.narrate(d('Your phone is exploding in your coat pocket! Survive the Class Group Chat!'), 'bad');
 
     container.innerHTML = `
@@ -111,12 +121,11 @@ export function renderSchoolGate(container, api) {
         </div>
 
         <div id="gate-choices" class="reply-list hidden">
-          ${storm.choices
+          ${choices
             .map(
               (ch, i) => `
             <button class="btn reply-btn" data-choice="${i}" type="button">
               <span>${d(ch.text)}</span>
-              <span class="reply-vibe">${d(ch.vibe)}</span>
             </button>
           `
             )
@@ -130,7 +139,6 @@ export function renderSchoolGate(container, api) {
     const msgsEl = container.querySelector('#wa-msgs');
     const choicesEl = container.querySelector('#gate-choices');
 
-    // Ping messages in briskly for authentic WhatsApp dread!
     storm.messages.forEach((m, i) => {
       const t = setTimeout(() => {
         sfx.whatsappPing();
@@ -141,13 +149,13 @@ export function renderSchoolGate(container, api) {
         if (i === storm.messages.length - 1) {
           choicesEl.classList.remove('hidden');
         }
-      }, 280 + i * 520);
+      }, 260 + i * 480);
       cleanups.push(() => clearTimeout(t));
     });
 
     container.querySelectorAll('[data-choice]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const ch = storm.choices[Number(btn.dataset.choice)];
+        const ch = choices[Number(btn.dataset.choice)];
         applySocialChoice(ch, 'Class WhatsApp');
       });
     });
@@ -163,7 +171,11 @@ export function renderSchoolGate(container, api) {
       addSticker('fake_baker');
     }
 
-    api.addPoints(ch.pts, `${sourceName}: ${ch.pts >= 0 ? 'Social win' : 'Chose peace'}`, `${ch.pts >= 0 ? '+' : ''}${ch.pts} ${d('Mom Pts')}`);
+    api.addPoints(
+      ch.pts,
+      `${sourceName}: ${ch.pts >= 0 ? 'Social survival' : 'Chose peace'}`,
+      `${ch.pts >= 0 ? '+' : ''}${ch.pts} ${d('Mom Pts')}`
+    );
     api.addSanity(ch.sanity);
 
     if (ch.pts >= 0) {

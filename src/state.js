@@ -1,6 +1,6 @@
 // Persistent game state, scoring ledger, dialect helper (MOM vs MUM), and localStorage meta
 
-const STORAGE_KEY = 'perfect_mom_save_v1';
+const STORAGE_KEY = 'perfect_mom_save_v2';
 
 function loadMeta() {
   try {
@@ -32,20 +32,32 @@ export function saveMeta() {
 export const state = {
   dialect: meta.dialect, // 'mom' | 'mum'
   momPoints: 100,
-  sugar: 15,      // 0..100
-  sanity: 90,     // 0..100
+  sugar: 15, // 0..100
+  sanity: 90, // 0..100
   clockText: '7:45 AM',
-  breakfastChoice: null,
-  milkChoice: null,
-  packedCount: 0,
-  wrangledCount: 0,
-  coffeeSips: 0,
+
+  // House Morning choices & outcomes (carry straight into School Gate satire!)
+  breakfastKind: null, // 'chia' | 'toast' | 'sugar'
+  lunchKind: null, // 'bento' | 'cheese'
+  usedIpadPacifier: false,
+  kidsFed: false,
+  bagsPacked: false,
+  shoesDone: false,
+  leftHouseEarly: false,
+  secondsRemainingAtExit: 0,
+  caffeineSips: 0,
+  tasksAbandoned: 0,
+  crisesResolved: 0,
+  crisesMissed: 0,
+  tobyIgnored: false,
+  tobyHelped: false,
+
+  // School Gate & Photo outcomes
   stoodUpToBrenda: false,
   fakeBaked: false,
-  tobyIgnored: false,
-  roadHits: 0,
   bestPhoto: null, // { leoMood, mayaMood, brendaIn, score, caption, hashtags }
-  ledger: [],      // { label, delta }
+
+  ledger: [], // { label, delta }
   stickers: new Set(),
 };
 
@@ -54,22 +66,32 @@ export function resetRun() {
   state.sugar = 15;
   state.sanity = 90;
   state.clockText = '7:45 AM';
-  state.breakfastChoice = null;
-  state.milkChoice = null;
-  state.packedCount = 0;
-  state.wrangledCount = 0;
-  state.coffeeSips = 0;
+
+  state.breakfastKind = null;
+  state.lunchKind = null;
+  state.usedIpadPacifier = false;
+  state.kidsFed = false;
+  state.bagsPacked = false;
+  state.shoesDone = false;
+  state.leftHouseEarly = false;
+  state.secondsRemainingAtExit = 0;
+  state.caffeineSips = 0;
+  state.tasksAbandoned = 0;
+  state.crisesResolved = 0;
+  state.crisesMissed = 0;
+  state.tobyIgnored = false;
+  state.tobyHelped = false;
+
   state.stoodUpToBrenda = false;
   state.fakeBaked = false;
-  state.tobyIgnored = false;
-  state.roadHits = 0;
   state.bestPhoto = null;
-  state.ledger = [{ label: 'Woke up before the kids (barely)', delta: +100 }];
+
+  state.ledger = [{ label: 'Woke up before the kids (just barely)', delta: +100 }];
   state.stickers = new Set();
 }
 
-export function setDialect(d) {
-  state.dialect = d === 'mum' ? 'mum' : 'mom';
+export function setDialect(val) {
+  state.dialect = val === 'mum' ? 'mum' : 'mom';
   meta.dialect = state.dialect;
   saveMeta();
 }
@@ -114,8 +136,8 @@ export function addSticker(id) {
 }
 
 export function sugarLabel(val) {
-  if (val >= 75) return 'FERAL!!';
-  if (val >= 50) return 'Hyper';
-  if (val >= 30) return 'Bouncy';
+  if (val >= 72) return 'FERAL!!';
+  if (val >= 48) return 'Hyper';
+  if (val >= 28) return 'Bouncy';
   return 'Calm';
 }

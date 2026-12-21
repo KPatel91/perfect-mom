@@ -303,3 +303,125 @@ export function titleDioramaSVG() {
     </div>
   `;
 }
+
+/**
+ * Full-body miniature 2.5D Mom sprite for the Dollhouse floorplan
+ */
+export function momMiniSVG(sanity = 80, caffeinated = false, size = 54) {
+  const frazzled = sanity < 40;
+  const spark = caffeinated
+    ? `<text x="2" y="18" font-size="15">⚡</text><text x="64" y="18" font-size="15">⚡</text>`
+    : '';
+  return `
+    <svg viewBox="0 0 80 94" width="${size}" height="${Math.round(size * 1.15)}" aria-hidden="true">
+      ${spark}
+      <!-- Drop shadow on floor -->
+      <ellipse cx="40" cy="88" rx="18" ry="5" fill="rgba(44,33,37,0.22)"/>
+      <!-- Legs -->
+      <line x1="33" y1="68" x2="31" y2="85" stroke="#2C2125" stroke-width="5" stroke-linecap="round"/>
+      <line x1="47" y1="68" x2="49" y2="85" stroke="#2C2125" stroke-width="5" stroke-linecap="round"/>
+      <!-- Cozy Sweater torso -->
+      <path d="M23 68 C24 48, 56 48, 57 68 Z" fill="${caffeinated ? '#E85D4A' : '#58A885'}" stroke="#2C2125" stroke-width="2.8" stroke-linejoin="round"/>
+      <!-- Messy Bun -->
+      <circle cx="40" cy="11" r="9" fill="#3B231E" stroke="#2C2125" stroke-width="2.5"/>
+      ${frazzled ? `<path d="M20 22 C12 14, 18 7, 25 14 M60 22 C68 14, 62 7, 55 14" fill="none" stroke="#3B231E" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+      <!-- Head -->
+      <circle cx="40" cy="34" r="18" fill="#F6C5A2" stroke="#2C2125" stroke-width="2.8"/>
+      <path d="M22 34 C22 14, 58 14, 58 34 C53 23, 27 23, 22 34 Z" fill="#3B231E" stroke="#2C2125" stroke-width="2.4"/>
+      <circle cx="33" cy="34" r="2.6" fill="#2C2125"/>
+      <circle cx="47" cy="34" r="2.6" fill="#2C2125"/>
+      <path d="${frazzled ? 'M35 44 Q40 40 45 44' : 'M34 42 Q40 47 46 42'}" fill="none" stroke="#2C2125" stroke-width="2.3" stroke-linecap="round"/>
+    </svg>
+  `;
+}
+
+/**
+ * Miniature 2.5D Dollhouse Kid sprite (with optional blue iPad glow!)
+ */
+export function kidMiniSVG(who = 'leo', mood = 'happy', hypnotized = false, size = 40) {
+  const isLeo = who === 'leo';
+  const hair = isLeo ? '#4A2E25' : '#6B3829';
+  const shirt = isLeo ? '#5FA8D3' : '#E85D4A';
+  const skin = isLeo ? '#F7C9A6' : '#F4BE9A';
+
+  return `
+    <svg viewBox="0 0 70 78" width="${size}" height="${Math.round(size * 1.1)}" aria-hidden="true">
+      <ellipse cx="35" cy="72" rx="15" ry="4.5" fill="rgba(44,33,37,0.2)"/>
+      <path d="M20 70 C22 52, 48 52, 50 70 Z" fill="${shirt}" stroke="#2C2125" stroke-width="2.6"/>
+      <circle cx="35" cy="34" r="17" fill="${hypnotized ? '#DBEAFE' : skin}" stroke="#2C2125" stroke-width="2.6"/>
+      ${
+        isLeo
+          ? `<path d="M18 33 C18 15, 52 15, 52 33 C45 23, 25 23, 18 33 Z" fill="${hair}" stroke="#2C2125" stroke-width="2.4"/>`
+          : `<circle cx="15" cy="24" r="7" fill="${hair}" stroke="#2C2125" stroke-width="2.2"/>
+             <circle cx="55" cy="24" r="7" fill="${hair}" stroke="#2C2125" stroke-width="2.2"/>
+             <path d="M18 33 C19 16, 51 16, 52 33 C44 24, 26 24, 18 33 Z" fill="${hair}" stroke="#2C2125" stroke-width="2.4"/>`
+      }
+      ${
+        hypnotized
+          ? `<circle cx="29" cy="34" r="4" fill="#60A5FA" stroke="#2C2125" stroke-width="1.8"/>
+             <circle cx="41" cy="34" r="4" fill="#60A5FA" stroke="#2C2125" stroke-width="1.8"/>
+             <circle cx="35" cy="44" r="3" fill="#2C2125"/>`
+          : mood === 'hyper'
+            ? `<circle cx="29" cy="34" r="4.6" fill="#FFF" stroke="#2C2125" stroke-width="2"/>
+               <circle cx="41" cy="34" r="4.6" fill="#FFF" stroke="#2C2125" stroke-width="2"/>
+               <circle cx="29" cy="34" r="2" fill="#E85D4A"/>
+               <circle cx="41" cy="34" r="2" fill="#E85D4A"/>
+               <path d="M27 42 Q35 51 43 42 Z" fill="#FFF" stroke="#2C2125" stroke-width="2"/>`
+            : `<circle cx="29" cy="34" r="2.5" fill="#2C2125"/>
+               <circle cx="41" cy="34" r="2.5" fill="#2C2125"/>
+               <path d="M29 43 Q35 48 41 43" fill="none" stroke="#2C2125" stroke-width="2.2" stroke-linecap="round"/>`
+      }
+    </svg>
+  `;
+}
+
+/**
+ * Cute architectural 2.5D furniture background accents for each room tile
+ */
+export function roomPropSVG(roomId) {
+  switch (roomId) {
+    case 'kitchen':
+      return `<svg viewBox="0 0 120 44" class="room-prop-svg" aria-hidden="true">
+        <rect x="6" y="14" width="108" height="24" rx="5" fill="#E7D8C9" stroke="#2C2125" stroke-width="2"/>
+        <rect x="14" y="18" width="28" height="14" rx="3" fill="#374151" stroke="#2C2125" stroke-width="1.6"/>
+        <circle cx="22" cy="25" r="4" fill="#E85D4A"/><circle cx="34" cy="25" r="4" fill="#FBBF24"/>
+        <rect x="52" y="18" width="28" height="14" rx="3" fill="#FDE68A" stroke="#2C2125" stroke-width="1.6"/>
+        <rect x="88" y="10" width="18" height="22" rx="4" fill="#FFFDF9" stroke="#2C2125" stroke-width="1.8"/>
+        <circle cx="97" cy="21" r="4" fill="#6F4E37"/>
+      </svg>`;
+    case 'table':
+      return `<svg viewBox="0 0 120 44" class="room-prop-svg" aria-hidden="true">
+        <ellipse cx="60" cy="26" rx="40" ry="14" fill="#D4A373" stroke="#2C2125" stroke-width="2.2"/>
+        <circle cx="42" cy="25" r="7" fill="#FFFDF9" stroke="#2C2125" stroke-width="1.6"/>
+        <circle cx="78" cy="25" r="7" fill="#FFFDF9" stroke="#2C2125" stroke-width="1.6"/>
+      </svg>`;
+    case 'sofa':
+      return `<svg viewBox="0 0 120 44" class="room-prop-svg" aria-hidden="true">
+        <rect x="12" y="12" width="96" height="26" rx="9" fill="#F4A261" stroke="#2C2125" stroke-width="2.2"/>
+        <rect x="18" y="20" width="84" height="14" rx="5" fill="#FFD166" stroke="#2C2125" stroke-width="1.8"/>
+        <rect x="8" y="18" width="12" height="20" rx="5" fill="#E76F51" stroke="#2C2125" stroke-width="2"/>
+        <rect x="100" y="18" width="12" height="20" rx="5" fill="#E76F51" stroke="#2C2125" stroke-width="2"/>
+      </svg>`;
+    case 'hallway':
+      return `<svg viewBox="0 0 120 44" class="room-prop-svg" aria-hidden="true">
+        <rect x="10" y="16" width="100" height="20" rx="5" fill="#B5838D" stroke="#2C2125" stroke-width="2"/>
+        <line x1="22" y1="16" x2="22" y2="36" stroke="#FFF7EE" stroke-width="2.5" opacity="0.6"/>
+        <line x1="98" y1="16" x2="98" y2="36" stroke="#FFF7EE" stroke-width="2.5" opacity="0.6"/>
+        <rect x="34" y="10" width="52" height="12" rx="4" fill="#DDB892" stroke="#2C2125" stroke-width="2"/>
+      </svg>`;
+    case 'stairs':
+      return `<svg viewBox="0 0 120 44" class="room-prop-svg" aria-hidden="true">
+        <rect x="12" y="28" width="96" height="8" rx="2" fill="#E2C2A4" stroke="#2C2125" stroke-width="1.8"/>
+        <rect x="20" y="20" width="80" height="8" rx="2" fill="#EAD0B7" stroke="#2C2125" stroke-width="1.8"/>
+        <rect x="28" y="12" width="64" height="8" rx="2" fill="#F3DFCC" stroke="#2C2125" stroke-width="1.8"/>
+      </svg>`;
+    case 'door':
+      return `<svg viewBox="0 0 120 44" class="room-prop-svg" aria-hidden="true">
+        <rect x="34" y="6" width="52" height="28" rx="6" fill="#58A885" stroke="#2C2125" stroke-width="2.2"/>
+        <circle cx="75" cy="21" r="3" fill="#FFD95A" stroke="#2C2125" stroke-width="1.4"/>
+        <rect x="26" y="32" width="68" height="9" rx="3" fill="#C89F74" stroke="#2C2125" stroke-width="1.8"/>
+      </svg>`;
+    default:
+      return '';
+  }
+}

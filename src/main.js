@@ -1,9 +1,7 @@
 import { state, resetRun, clamp, d, sugarLabel } from './state.js';
 import { sfx } from './audio.js';
 import { renderTitle } from './scenes/title.js';
-import { renderBreakfast } from './scenes/breakfast.js';
-import { renderBackpack } from './scenes/backpack.js';
-import { renderMinivan } from './scenes/minivan.js';
+import { renderDollhouse } from './scenes/dollhouse.js';
 import { renderSchoolGate } from './scenes/schoolgate.js';
 import { renderPhotoOp } from './scenes/photoop.js';
 import { renderReport } from './scenes/report.js';
@@ -34,9 +32,7 @@ const transContinue = document.getElementById('trans-continue');
 
 const SCENES = {
   title: renderTitle,
-  breakfast: renderBreakfast,
-  backpack: renderBackpack,
-  minivan: renderMinivan,
+  dollhouse: renderDollhouse,
   schoolgate: renderSchoolGate,
   photoop: renderPhotoOp,
   report: renderReport,
@@ -173,7 +169,7 @@ const api = {
   startNewRun() {
     resetRun();
     showHUD();
-    api.goTo('breakfast');
+    api.goTo('dollhouse');
   },
 };
 

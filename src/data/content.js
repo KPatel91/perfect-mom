@@ -1,238 +1,181 @@
-// Comedic satire data for PERFECT MOM™
+// Comedic satire data for PERFECT MOM™ (v2: Spatial Triage + Spoiler-Free Social Choices)
 
-export const BREAKFAST_OPTIONS = [
-  {
-    id: 'sugar',
-    kind: 'sugar',
-    name: 'Frosted Dino-Blaster Sugar Crunch™',
-    desc: 'Neon marshmallows shaped like velociraptors. Kids inhale it in 12 seconds flat.',
-    momPoints: -55,
-    sugar: +62,
-    sanity: +10,
-    feedSpeed: 1.5,
-    tags: [
-      { text: '⚡ Fast Eat', cls: 'tag-good' },
-      { text: '-55 Mom Pts', cls: 'tag-bad' },
-      { text: '+62% Sugar!!', cls: 'tag-wild' },
-    ],
-    narrator: 'UH-OH! Processed sugar cereal?! Minus 55 Mom Points! Brace yourself for wall-bouncing.',
-    ledgerLabel: 'Fed neon Dino-Blaster Sugar Crunch™',
-  },
+export const HOUSE_BREAKFAST_CHOICES = [
   {
     id: 'chia',
-    kind: 'chia',
-    name: 'Sprouted Chia, Flax & Kale Sludge',
-    desc: 'Hand-soaked overnight in moonlight. Looks like wet cement; tastes like smugness.',
-    momPoints: +65,
+    emoji: '🌿',
+    name: 'Sprouted Chia & Kale',
+    timeSec: 5.2,
+    eatCoaxNeeded: true, // Kids protest at table — requires an extra coax visit!
+    momPoints: +70,
     sugar: -5,
-    sanity: -12,
-    feedSpeed: 0.72,
-    tags: [
-      { text: '+65 Mom Pts', cls: 'tag-good' },
-      { text: '🧘 Calm Kids', cls: 'tag-good' },
-      { text: '🐢 Picky Drama', cls: 'tag-warn' },
-    ],
-    narrator: 'PLUS 65 MOM POINTS! Gwyneth Paltrow just shed a single organic tear of pride.',
-    ledgerLabel: 'Artisanal Sprouted Chia & Kale Bowl',
+    sanity: -8,
+    sub: '5.2s cook + picky drama • +70 Pts',
+    narrator: 'PLUS 70 MOM POINTS! Gwyneth is weeping—now go coax Leo into actually swallowing it.',
+    ledgerLabel: 'Hand-cooked Sprouted Chia & Kale',
   },
   {
     id: 'toast',
-    kind: 'toast',
-    name: 'Beige Toast (Crusts Removed)',
-    desc: 'The diplomatic peace treaty of motherhood. Must be cut into EXACT triangles.',
-    momPoints: +10,
+    emoji: '🍞',
+    name: 'Diagonal Crustless Toast',
+    timeSec: 3.1,
+    eatCoaxNeeded: false,
+    momPoints: +15,
     sugar: +22,
-    sanity: +2,
-    feedSpeed: 1.05,
-    tags: [
-      { text: '+10 Mom Pts', cls: 'tag-good' },
-      { text: 'Mild Sugar', cls: 'tag-warn' },
-      { text: '🔺 Crust Risk', cls: 'tag-warn' },
-    ],
-    narrator: 'Refined white carbs? Only +10 Mom Points. Hope your triangle geometry is spotless.',
-    ledgerLabel: 'Diplomatic Crustless Beige Toast',
-  },
-];
-
-export const MILK_OPTIONS = [
-  {
-    id: 'oat',
-    emoji: '🌾',
-    name: 'Barista Oat',
-    sub: '+20 Pts',
-    momPoints: +20,
-    sugar: +4,
     sanity: 0,
-    narrator: 'Barista Oat Milk! +20 Mom Points for virtuous dairy avoidance.',
-    ledgerLabel: 'Poured artisanal Barista Oat Milk',
+    sub: '3.1s cook • Safe middle ground',
+    narrator: 'Beige diagonal triangles. Mild carbs, mild bounce, zero meltdown. (+15 Mom Pts)',
+    ledgerLabel: 'Precision-cut Diagonal Beige Toast',
   },
   {
-    id: 'whole',
-    emoji: '🥛',
-    name: 'Whole Milk',
-    sub: '+5 Pts',
-    momPoints: +5,
-    sugar: +8,
-    sanity: +4,
-    narrator: 'Classic cow milk. Solid, unpretentious, slightly judged by Brenda.',
-    ledgerLabel: 'Classic full-fat milk pour',
-  },
-  {
-    id: 'chocolate',
-    emoji: '🍫',
-    name: 'Choccy Milk',
-    sub: '-25 Pts / Wild!',
-    momPoints: -25,
-    sugar: +25,
+    id: 'sugar',
+    emoji: '🦖',
+    name: 'Dino-Blaster Sugar Crunch',
+    timeSec: 0.9,
+    eatCoaxNeeded: false,
+    momPoints: -55,
+    sugar: +65,
     sanity: +8,
-    narrator: 'CHOCOLATE MILK AT 7:45 AM?! Minus 25 Mom Points! You live dangerously.',
-    ledgerLabel: 'Authorized 7:45 AM Chocolate Milk',
+    sub: '0.9s INSTANT! • -55 Pts • FERAL KIDS',
+    narrator: 'NEON SUGAR CEREAL?! Minus 55 Mom Points! Huge time saver… brace for feral chaos!!',
+    ledgerLabel: 'Poured neon Dino-Blaster Sugar Crunch™',
   },
 ];
 
-export const KITCHEN_CRAVINGS = [
-  { id: 'spoon', emoji: '🥣', label: 'Feed Bite!', kidLine: 'AEROPLANE IT!' },
-  { id: 'milk', emoji: '🥛', label: 'Pour Milk!', kidLine: 'MORE MILK!' },
-  { id: 'crust', emoji: '✂️', label: 'Cut Crusts!', kidLine: 'NO CRUSTS!!' },
-  { id: 'tablet', emoji: '📵', label: 'Hide iPad!', kidLine: 'WANT BLUEY!' },
-];
-
-export const HALLWAY_GOOD_ITEMS = [
-  { id: 'bento', emoji: '🍱', label: 'Bento Box' },
-  { id: 'bottle', emoji: '🧴', label: 'Water Bottle' },
-  { id: 'book', emoji: '📚', label: 'Reading Book' },
-  { id: 'pe', emoji: '👟', label: 'PE Kit' },
-  { id: 'slip', emoji: '📝', label: 'Signed Slip' },
-  { id: 'shoe', emoji: '🥾', label: 'Left Shoe' },
-];
-
-export const HALLWAY_DECOYS = [
-  { id: 'banana', emoji: '🍌', label: 'Brown Banana', quip: 'Ew! That banana is from last Tuesday! -20 Mom Pts!' },
-  { id: 'ipad', emoji: '📱', label: 'Secret iPad', quip: 'Wait—Leo smuggled the iPad! Screen-time audit! -25 Mom Pts!' },
-  { id: 'snail', emoji: '🐌', label: 'Garden Snail', quip: 'You packed a live snail named Gary?! -20 Mom Pts!' },
-  { id: 'glitter', emoji: '✨', label: 'Open Glitter', quip: 'OPEN GLITTER IN THE BAG?! That stays in the car forever! -25 Mom Pts!' },
-  { id: 'pizza', emoji: '🍕', label: 'Cold Pizza', quip: 'Loose cold pizza in a canvas bag?! Minus 20 Mom Pts!' },
-];
-
-export const HYPER_ANTICS = [
-  "I'M A ROCKET!! 🚀",
-  'TOOK MY SHOE OFF!',
-  'FOUND A SHARPIE! 🖍️',
-  'LICKED THE DOG!! 🐶',
-  'CLIMBING THE SOFA!',
-  'PARKOUR!! ⚡',
-  'HID MY COAT!!',
-  'WHERE IS MY CAPE?!',
-];
-
-export const TOBY_QUESTIONS = [
+export const HOUSE_LUNCH_CHOICES = [
   {
-    line: '“Hey babe, have you seen my blue socks? I looked nowhere and couldn’t find them.”',
-    ignoreRes: 'You muted Toby mentally. +10 Sanity! He eventually wore odd socks.',
-    helpRes: '“TOP DRAWER, LEFT SIDE!” Domestic omniscience: +20 Mom Pts, -8 Sanity.',
+    id: 'bento',
+    emoji: '🍱',
+    name: 'Pinterest Rainbow Bento',
+    timeSec: 5.0,
+    momPoints: +60,
+    sanity: -6,
+    sub: '5.0s careful slicing • +60 Pts',
+    narrator: 'Cucumber stars & organic hummus! +60 Mom Pts—now carry it to the Hallway bags!',
+    ledgerLabel: 'Crafted Pinterest Rainbow Bento Box',
   },
   {
-    line: '“Quick one — where do we keep the kids’ lunchboxes? Wait, is today Thursday?”',
-    ignoreRes: 'Strategic selective hearing deployed. +10 Sanity!',
-    helpRes: 'You telepathically located the Tupperware. +20 Mom Pts, -8 Sanity.',
+    id: 'cheese',
+    emoji: '🧀',
+    name: 'Loose Cheese String + Crackers',
+    timeSec: 0.9,
+    momPoints: -30,
+    sanity: +6,
+    sub: '0.9s INSTANT! • -30 Pts • Fast!',
+    narrator: 'A loose cheese string & 4 crackers?! Minus 30 Mom Pts—but look at all that saved time!',
+    ledgerLabel: 'Tossed loose cheese string & crackers in bag',
   },
 ];
 
-export const ROAD_HAZARDS = [
-  { emoji: '🚴', name: 'Lycra Peloton', hitQuip: 'Clipped a £9,000 carbon bike! Dirty looks from 6 dads!' },
-  { emoji: '🚙', name: 'Diagonal SUV', hitQuip: 'Double-parked white Range Rover! Classic school-run apex predator!' },
-  { emoji: '🦆', name: 'Organic Ducks', hitQuip: 'Emergency brake for artisanal free-range ducks!' },
-  { emoji: '🕳️', name: 'Mega Pothole', hitQuip: 'BANG! Your lukewarm coffee just baptized the gearstick!' },
-];
-
-export const ROAD_GOODIES = [
-  { emoji: '☕', name: 'Iced Latte', pts: +15, sanity: +12, quip: 'Drive-thru Iced Oat Latte snagged! Sanity restored!' },
-  { emoji: '🟢', name: 'Green Wave', pts: +25, sanity: +4, quip: 'All green lights! Are you literally blessed?! +25 Mom Pts!' },
-  { emoji: '🎧', name: 'Kids Audio', pts: +20, sanity: +8, quip: 'Story podcast worked! Backseat silence for 40 seconds!' },
-];
-
-export const BACKSEAT_CRISES = [
+export const TOBY_INTERRUPTIONS = [
   {
-    msg: 'Leo: “MAYA IS LOOKING OUT MY WINDOW!!”',
-    optA: { label: '🍘 Toss Rice Cake', pts: +15, sanity: +4, sugar: -6, quip: 'Emergency rice cake neutralized the sibling feud!' },
-    optB: { label: '🗣️ Gentle Parenting', pts: +30, sanity: -10, sugar: -2, quip: '“Let’s validate our window boundaries!” +30 Mom Pts, -10 Sanity.' },
+    line: '“Babe, where are my blue socks?”',
+    helpRes: '“TOP DRAWER, LEFT!” Domestic omniscience: +20 Mom Pts, -8 Sanity.',
+    ignoreRes: 'You muted Toby from across the house. +8 Sanity, -10 Mom Pts.',
   },
   {
-    msg: 'Maya: “I FORGOT MY WOODEN RECORDER!!”',
-    optA: { label: '😅 Wing It!', pts: -15, sanity: +10, sugar: 0, quip: 'You chose peace over a U-turn. Honest & brave.' },
-    optB: { label: '💨 Blame Daddy', pts: +10, sanity: +6, sugar: 0, quip: '“Daddy was supposed to pack it!” Timeless strategy.' },
+    line: '“Wait—is today PE day or Forest School?”',
+    helpRes: 'You recited the school calendar from memory. +20 Mom Pts, -8 Sanity.',
+    ignoreRes: 'Strategic selective hearing deployed. +8 Sanity, -10 Mom Pts.',
   },
   {
-    msg: 'Both: “WE WANT BABY SHARK ON LOOP!!”',
-    optA: { label: '🎵 Play It (Pain)', pts: +25, sanity: -14, sugar: +8, quip: 'Doo doo doo doo… Your soul left your body, but they stopped screaming.' },
-    optB: { label: '📻 NPR / Radio 4', pts: +10, sanity: +6, sugar: -8, quip: 'They are baffled into quiet submission by macroeconomic commentary!' },
+    line: '“Have you seen my keys? I checked nowhere.”',
+    helpRes: '“IN YOUR COAT POCKET.” +20 Mom Pts, -8 Sanity.',
+    ignoreRes: 'Let Toby solve his own mystery! +8 Sanity, -10 Mom Pts.',
   },
 ];
 
-// Rich pool of School Gate & Teacher & WhatsApp satirical encounters
+// Spoiler-free School Gate encounters (NO stat hints on buttons!)
+// Encounters with `when(state)` get prioritized when they match what you ACTUALLY did inside the house!
+
 export const PTA_ENCOUNTERS = [
   {
-    id: 'bake-sale',
-    speaker: 'Brenda',
-    role: 'PTA Chair • Wearing £180 Leggings',
-    avatar: 'brenda',
-    quote:
-      '“Oh hi! Love the ‘effortlessly chaotic’ hair bun! Just checking—you ARE bringing 36 nut-free, gluten-free, refined-sugar-free cupcakes for tomorrow’s Bake Sale, right?”',
-    choices: [
-      {
-        text: '“Already hand-milling the organic oat flour, Brenda.”',
-        vibe: 'Martyr Mode • High Pts / Low Sanity',
-        pts: +55,
-        sanity: -22,
-        outcome: 'Brenda narrows her designer sunglasses. “Impressive. Make sure they’re rustic.” (+55 Mom Pts, -22 Sanity)',
-      },
-      {
-        text: '“Bringing Whole Foods muffins in my own Tupperware & peeling off the barcode.”',
-        vibe: 'Chaotic Genius • Balanced',
-        pts: +20,
-        sanity: +8,
-        flag: 'fakeBaked',
-        outcome: 'A sacred maternal tradition! Nobody suspects a thing except Brenda, who smells vanilla extract lies. (+20 Mom Pts, +8 Sanity)',
-      },
-      {
-        text: '“No, Brenda. I’m bringing shop-bought biscuits and protecting my peace.”',
-        vibe: 'Boundary Queen • Huge Sanity',
-        pts: -30,
-        sanity: +28,
-        flag: 'stoodUpToBrenda',
-        outcome: 'Three other moms behind Brenda quietly applaud like you just ended a dictatorship! (-30 Mom Pts, +28 Sanity)',
-      },
-    ],
-  },
-  {
-    id: 'screen-time',
+    id: 'ipad-call-out',
+    when: (s) => s.usedIpadPacifier,
     speaker: 'Brenda',
     role: 'PTA Wellness Sub-Committee',
     avatar: 'brenda',
     quote:
-      '“We’re completely screen-free this year! Little Sebastian carves his own wooden flutes out of reclaimed driftwood. How many minutes of screen time do yours get?”',
+      '“Oh hi! Maya just loudly told everyone she watched Bluey on the iPad while you ran around screaming about shoes! We’re strictly screen-free—little Sebastian carves wooden flutes from driftwood. How are YOU managing?”',
     choices: [
       {
-        text: '“Oh, strictly zero! Leo is currently translating Virgil from Latin.”',
-        vibe: 'Shameless Bluff • Big Pts',
+        text: '“Oh, that was an Australian developmental psychology documentary, Brenda.”',
         pts: +45,
-        sanity: -10,
-        outcome: 'Leo immediately yells “SKIBIDI TOILET!” right behind you, yet Brenda somehow buys it. (+45 Mom Pts)',
+        sanity: -8,
+        outcome: 'Brenda blinks behind her £300 sunglasses, completely outmaneuvered by your confidence. (+45 Mom Pts)',
       },
       {
-        text: '“Only educational documentaries… mostly about blue animated dogs.”',
-        vibe: 'Diplomatic Spin • Balanced',
-        pts: +25,
-        sanity: +8,
-        outcome: '“Ah yes, Australian family psychology studies!” Brenda nods thoughtfully. (+25 Mom Pts, +8 Sanity)',
-      },
-      {
-        text: '“Enough to let me drink one hot coffee in silence, Brenda.”',
-        vibe: 'Radical Honesty • Sanity Boost',
+        text: '“That iPad saved four lives and a pair of shoelaces this morning. Zero regrets.”',
         pts: -20,
+        sanity: +26,
+        flag: 'stoodUpToBrenda',
+        outcome: 'Three exhausted moms behind Brenda break into quiet applause like you just ended a tyranny! (-20 Mom Pts, +26 Sanity)',
+      },
+      {
+        text: '“She’s hallucinating! We don’t even own Wi-Fi! Look, a squirrel!”',
+        pts: +20,
+        sanity: +4,
+        outcome: 'Brenda actually turns around to look for the squirrel. You slip cleanly past the gate. (+20 Mom Pts)',
+      },
+    ],
+  },
+  {
+    id: 'missing-shoe-call-out',
+    when: (s) => !s.shoesDone,
+    speaker: 'Brenda',
+    role: 'PTA Chair • Wearing £180 Leggings',
+    avatar: 'brenda',
+    quote:
+      '“Good morning! Oh… how brave! Is Maya wearing one trainer and one fluffy slipper as a Montessori ‘grounding’ statement? Wait—and is Leo’s coat on backwards?”',
+    choices: [
+      {
+        text: '“Yes! It’s a Scandinavian child-led dressing philosophy. You wouldn’t know it.”',
+        pts: +50,
+        sanity: +4,
+        outcome: 'Brenda immediately scribbles “Scandinavian slipper grounding” in her Notes app! Masterclass! (+50 Mom Pts)',
+      },
+      {
+        text: '“Look, both children are clothed and breathing before 8:35. I’m taking the win.”',
+        pts: -15,
         sanity: +25,
         flag: 'stoodUpToBrenda',
-        outcome: 'Brenda clutches her iced matcha in shock. Two nearby dads whisper “legend.” (-20 Mom Pts, +25 Sanity)',
+        outcome: 'A dad holding two mismatched wellies gives you a solemn salute of brotherhood. (-15 Mom Pts, +25 Sanity)',
+      },
+      {
+        text: '“I’ll bring 40 hand-baked organic cupcakes tomorrow if we never mention the slipper.”',
+        pts: +35,
+        sanity: -22,
+        outcome: 'Brenda smirks and accepts the hush-money cupcakes. Your evening just vanished. (+35 Mom Pts, -22 Sanity)',
+      },
+    ],
+  },
+  {
+    id: 'bake-sale',
+    speaker: 'Brenda',
+    role: 'PTA Chair • Holding £7 Iced Matcha',
+    avatar: 'brenda',
+    quote:
+      '“Love the ‘effortlessly chaotic’ hair bun today! Just checking—you ARE bringing 36 nut-free, gluten-free, refined-sugar-free cupcakes for tomorrow’s Bake Sale, right?”',
+    choices: [
+      {
+        text: '“Already hand-milling the organic oat flour at home, Brenda.”',
+        pts: +55,
+        sanity: -22,
+        outcome: 'Brenda narrows her eyes: “Impressive. Make sure they’re rustic.” You just lost tonight’s sleep. (+55 Mom Pts, -22 Sanity)',
+      },
+      {
+        text: '“Wait till you taste my ‘homemade’ Whole Foods muffins transferred to a dusty Tupperware.”',
+        pts: +20,
+        sanity: +10,
+        flag: 'fakeBaked',
+        outcome: 'A sacred maternal tradition! Just remember to peel the barcode off the bottom. (+20 Mom Pts, +10 Sanity)',
+      },
+      {
+        text: '“No, Brenda. I’m bringing shop-bought biscuits and protecting my nervous system.”',
+        pts: -25,
+        sanity: +28,
+        flag: 'stoodUpToBrenda',
+        outcome: 'Brenda clutches her iced matcha in shock while four nearby parents quietly nominate you for sainthood. (-25 Mom Pts, +28 Sanity)',
       },
     ],
   },
@@ -242,29 +185,26 @@ export const PTA_ENCOUNTERS = [
     role: 'Birthday Party Arms-Race Leader',
     avatar: 'brenda',
     quote:
-      '“For Maya’s birthday party, we’re doing artisanal bamboo toothbrushes and wildflower seed bombs in the party bags, right? No plastic tat?”',
+      '“For Maya’s birthday party, we’re doing artisanal bamboo toothbrushes and wildflower seed bombs in the party bags, right? Absolutely no plastic tat?”',
     choices: [
       {
-        text: '“Obviously! Plus miniature hand-woven Macramé keyrings.”',
-        vibe: 'Overachiever • High Pts / Low Sanity',
+        text: '“Obviously! Plus hand-woven macramé keyrings I’m staying up till 3 AM to knot.”',
         pts: +55,
         sanity: -20,
-        outcome: 'You have just signed yourself up for 4 hours of midnight Etsy panic. (+55 Mom Pts, -20 Sanity)',
+        outcome: 'You have just signed yourself up for midnight Etsy panic, but Brenda looks rattled. (+55 Mom Pts, -20 Sanity)',
+      },
+      {
+        text: '“Wait—let’s co-host and YOU run the party-bag committee!”',
+        pts: +40,
+        sanity: +12,
+        outcome: '4D CHESS!! Brenda’s eyes light up with micromanagement joy. You are completely free! (+40 Mom Pts, +12 Sanity)',
       },
       {
         text: '“A slice of cake wrapped in a napkin, like the 1990s.”',
-        vibe: 'Retro Hero • Sanity Boost',
         pts: -15,
         sanity: +24,
         flag: 'stoodUpToBrenda',
-        outcome: 'Brenda gasps audibly, while every other parent silently nominates you for Prime Minister. (-15 Mom Pts, +24 Sanity)',
-      },
-      {
-        text: '“Wait—let’s co-host and YOU handle the party bags!”',
-        vibe: '4D Chess • Bold',
-        pts: +35,
-        sanity: +12,
-        outcome: 'GENIUS! Brenda’s eyes light up with micromanagement joy. You are free! (+35 Mom Pts, +12 Sanity)',
+        outcome: 'Brenda gasps audibly while every other parent silently whispers “legend.” (-15 Mom Pts, +24 Sanity)',
       },
     ],
   },
@@ -272,95 +212,116 @@ export const PTA_ENCOUNTERS = [
 
 export const TEACHER_ENCOUNTERS = [
   {
+    id: 'cheese-lunch-call-out',
+    when: (s) => s.lunchKind === 'cheese' || !s.bagsPacked,
+    speaker: 'Ms. Clara',
+    role: 'Year 2 Teacher • Lunchbox Monitor',
+    avatar: 'teacher',
+    quote:
+      '“Quick gentle word! I peeked in Leo’s bag—there’s a loose cheese string, four crackers, and… an Uno Reverse card? We do try to encourage ‘rainbow eating’!”',
+    choices: [
+      {
+        text: '“It’s a monochromatic beige sensory exploration, Ms. Clara. Very Montessori!”',
+        pts: +50,
+        sanity: +6,
+        outcome: 'Ms. Clara murmurs “Ooh, beige minimalism!” and ticks a box on her clipboard! (+50 Mom Pts)',
+      },
+      {
+        text: '“The Uno Reverse card legally means YOU have to feed him broccoli today.”',
+        pts: -15,
+        sanity: +24,
+        outcome: 'Ms. Clara blinks, then laughs so hard she drops her lanyard. Worth every lost point! (-15 Mom Pts, +24 Sanity)',
+      },
+      {
+        text: '“Look, he ate a single strawberry on Sunday—does that count toward the rainbow?”',
+        pts: +15,
+        sanity: +14,
+        outcome: 'Ms. Clara sighs fondly and lets it slide. Peace in our time. (+15 Mom Pts, +14 Sanity)',
+      },
+    ],
+  },
+  {
+    id: 'sugar-orbit-call-out',
+    when: (s) => s.breakfastKind === 'sugar' || s.sugar >= 65,
+    speaker: 'Ms. Clara',
+    role: 'Forest-School Class Teacher',
+    avatar: 'teacher',
+    quote:
+      '“Um, hello! Leo just sprinted four laps around the reading corner shouting ‘DINO POWER’ and tried to climb the bookcase. Did he have… a lively breakfast?”',
+    choices: [
+      {
+        text: '“Oh! Just raw enthusiasm for phonics and a deeply oxygenated morning walk!”',
+        pts: +40,
+        sanity: -6,
+        outcome: 'Leo sprints past with neon marshmallow dust on his chin, yet Ms. Clara politely accepts your spin. (+40 Mom Pts)',
+      },
+      {
+        text: '“He ate neon sugar cereal at 7:46 AM and I am deeply sorry for the next 90 minutes.”',
+        pts: +15,
+        sanity: +20,
+        outcome: 'Ms. Clara laughs: “Honestly, thank you for warning me—I’m putting the paint away now.” (+15 Mom Pts, +20 Sanity)',
+      },
+      {
+        text: '“Daddy was in charge of breakfast! I strictly made organic chia!”',
+        pts: +25,
+        sanity: +6,
+        outcome: 'Toby will never know why Ms. Clara hands him a leaflet on glycemic index next week. (+25 Mom Pts)',
+      },
+    ],
+  },
+  {
     id: 'grape-juice',
     speaker: 'Ms. Clara',
     role: 'Forest-School Class Teacher',
     avatar: 'teacher',
     quote:
-      '“Quick word! During Circle Time, Leo proudly told the class that Mommy drinks ‘spicy evening grape juice’ while hiding in the pantry. Everything okay at home?”',
+      '“Quick word! During Circle Time, Leo proudly announced that Mommy drinks ‘spicy evening grape juice’ while hiding in the pantry. Everything okay at home?”',
     choices: [
       {
-        text: '“Ah! That’s… our fermented French probiotic wellness tonic!”',
-        vibe: 'Elite Spin • High Pts',
+        text: '“Ah! That’s our fermented French probiotic wellness tonic!”',
         pts: +45,
-        sanity: +2,
+        sanity: +4,
         outcome: 'Ms. Clara writes down “gut-health pioneers” on her clipboard! Flawless recovery! (+45 Mom Pts)',
       },
       {
         text: '“Wait till he tells you about my secret emergency chocolate drawer.”',
-        vibe: 'Charming Honesty • Sanity Boost',
         pts: +15,
-        sanity: +18,
-        outcome: 'Ms. Clara bursts out laughing: “Mine is hidden behind the frozen peas.” Instant ally! (+15 Mom Pts, +18 Sanity)',
+        sanity: +20,
+        outcome: 'Ms. Clara grins: “Mine is hidden behind the frozen peas.” Instant lifelong ally! (+15 Mom Pts, +20 Sanity)',
       },
       {
         text: '“He must mean his father. I strictly consume lukewarm chamomile.”',
-        vibe: 'Throw Toby Under Bus',
         pts: +30,
         sanity: +6,
-        outcome: 'Toby will never know why Ms. Clara gives him sympathetic looks at parents’ evening. (+30 Mom Pts)',
-      },
-    ],
-  },
-  {
-    id: 'lunchbox-audit',
-    speaker: 'Ms. Clara',
-    role: 'Year 2 Teacher • Lunchbox Monitor',
-    avatar: 'teacher',
-    quote:
-      '“Just a gentle reminder! Yesterday Maya’s bento box contained 4 dry crackers, a loose cheese string, and an Uno Reverse card. We encourage ‘rainbow eating’!”',
-    choices: [
-      {
-        text: '“It was a monochromatic beige sensory exploration, Ms. Clara!”',
-        vibe: 'Montessori Jargon • High Pts',
-        pts: +50,
-        sanity: +5,
-        outcome: 'Ms. Clara whispers “Ooh, Montessori minimalism!” and gives you a gold star. (+50 Mom Pts)',
-      },
-      {
-        text: '“Look, she ate a red strawberry on Sunday—does that count toward the rainbow?”',
-        vibe: 'Negotiator • Balanced',
-        pts: +10,
-        sanity: +15,
-        outcome: 'Ms. Clara sighs fondly and lets it slide. Peace in our time. (+10 Mom Pts, +15 Sanity)',
-      },
-      {
-        text: '“The Uno Reverse card means YOU have to feed her vegetables today.”',
-        vibe: 'Comedic Chaos • High Sanity',
-        pts: -15,
-        sanity: +24,
-        outcome: 'Ms. Clara blinks, then laughs so hard she drops her lanyard. Worth every lost Mom Point! (-15 Mom Pts, +24 Sanity)',
+        outcome: 'Toby takes a stray bullet from 5 miles away, and your halo gleams. (+30 Mom Pts)',
       },
     ],
   },
   {
     id: 'world-book-day',
     speaker: 'Ms. Clara',
-    role: 'Head of Creative Stress',
+    role: 'Head of Creative Parental Stress',
     avatar: 'teacher',
     quote:
       '“Don’t forget tomorrow is Sustainable World Book Day! Children must dress as an obscure Victorian botanist using ONLY recycled toilet rolls and zero glue!”',
     choices: [
       {
-        text: '“Say no more! I’ll be awake till 2 AM with cardboard and tears.”',
-        vibe: 'Full Sacrifice • Max Pts',
+        text: '“Say no more—I’ll stay up till 2 AM with cardboard and tears.”',
         pts: +55,
         sanity: -22,
-        outcome: 'Your living room will look like an Amazon warehouse exploded, but the costume wins 2nd place. (+55 Mom Pts, -22 Sanity)',
+        outcome: 'Your living room will look like a recycling centre exploded, but the costume wins 2nd place! (+55 Mom Pts, -22 Sanity)',
       },
       {
-        text: '“Leo is going in pyjamas as ‘A Boy Who Loves Bedtime Stories’.”',
-        vibe: 'Loophole Genius • Balanced',
-        pts: +25,
+        text: '“Leo is coming in pyjamas as ‘A Boy Who Loves Bedtime Stories’.”',
+        pts: +30,
         sanity: +16,
-        outcome: 'Technically literary! Unimpeachable! Five parents immediately copy you! (+25 Mom Pts, +16 Sanity)',
+        outcome: 'Technically literary! Completely unassailable! Five parents immediately copy you! (+30 Mom Pts, +16 Sanity)',
       },
       {
         text: '“I’m buying a £12 Spiderman suit and calling it ‘The Very Hungry Arachnid’.”',
-        vibe: 'Chaos Pragmatist',
-        pts: -20,
+        pts: -15,
         sanity: +22,
-        outcome: 'Leo is ecstatic; Brenda is furious; your evening is completely free! (-20 Mom Pts, +22 Sanity)',
+        outcome: 'Leo is ecstatic, Brenda is furious, and your evening is completely free! (-15 Mom Pts, +22 Sanity)',
       },
     ],
   },
@@ -370,28 +331,25 @@ export const WHATSAPP_STORMS = [
   {
     groupName: 'Year 2 Mums ✨💛 (47 unread)',
     messages: [
-      { sender: 'Chloe (Barnaby’s Mom)', text: 'Quick check!! Has anyone seen Barnaby’s monogrammed cashmere cardigan? It was £85 xx' },
-      { sender: 'Tamsin (Arabella’s Mom)', text: 'Just wondering if anyone else’s 4-year-old is already reading chapter books in Mandarin? Totally no pressure just curious!! 🥰' },
-      { sender: 'Brenda (PTA Chair)', text: '@everyone REMINDER: Sign up for the 6:30 AM compost rota by 8:35 AM or we assume you hate the planet 🌍✨' },
+      { sender: 'Chloe (Barnaby’s Mom)', text: 'Has anyone seen Barnaby’s monogrammed cashmere cardigan? It was £85 xx' },
+      { sender: 'Tamsin (Arabella’s Mom)', text: 'Quick poll—is anyone else’s 4-year-old already reading chapter books in Mandarin? No pressure just curious!! 🥰' },
+      { sender: 'Brenda (PTA Chair)', text: '@everyone REMINDER: Sign up for the 6:30 AM Saturday compost rota by 8:40 AM or we assume you hate trees 🌍✨' },
     ],
     choices: [
       {
-        text: 'Send “❤️❤️❤️ You’re all amazing!! Signed up!” (Internal screaming)',
-        vibe: 'Group Chat Diplomat • +40 Pts / -15 Sanity',
+        text: 'Send “❤️❤️❤️ You’re all amazing!! Signed up!” (internal screaming)',
         pts: +40,
-        sanity: -15,
-        outcome: '14 heart reactions instantly! You now own a Saturday compost shift. (+40 Mom Pts, -15 Sanity)',
+        sanity: -18,
+        outcome: '14 heart reactions instantly! You now own a 6:30 AM Saturday compost shift. (+40 Mom Pts, -18 Sanity)',
       },
       {
-        text: 'Drop a single passive-aggressive “👍” and close the app',
-        vibe: 'Minimalist Legend • Balanced',
-        pts: +15,
-        sanity: +14,
-        outcome: 'Zero commitments made. Maximum plausible deniability. Masterclass. (+15 Mom Pts, +14 Sanity)',
+        text: 'Drop one crisp, inscrutable “👍” and lock your phone',
+        pts: +20,
+        sanity: +12,
+        outcome: 'Zero commitments made. Maximum plausible deniability. Masterclass. (+20 Mom Pts, +12 Sanity)',
       },
       {
-        text: 'Tap “MUTE FOR 8 HOURS” and breathe deeply',
-        vibe: 'Self-Preservation • +24 Sanity',
+        text: 'Tap “MUTE FOR 8 HOURS” and stare peacefully into the middle distance',
         pts: -15,
         sanity: +24,
         outcome: 'Sweet, sacred digital silence washes over your soul. (-15 Mom Pts, +24 Sanity)',
@@ -402,42 +360,40 @@ export const WHATSAPP_STORMS = [
     groupName: 'St. Barnaby’s Parents 🌿📚 (82 unread)',
     messages: [
       { sender: 'Pippa (Rory’s Mom)', text: 'Does anyone know what time school starts today?? Asking from the car park in slippers 😅' },
-      { sender: 'Brenda (PTA Chair)', text: 'Friendly reminder: School starts at 8:30 every day since 1994, Pippa. Also please bring 3 organic lemons by noon for Potion Club 🍋' },
-      { sender: 'Gemma (Twins’ Mom)', text: 'Wait is today Crazy Hair Day or Non-Uniform Day?! PLEASE HELP' },
+      { sender: 'Brenda (PTA Chair)', text: '8:30 every day since 1994, Pippa. Also please bring 3 organic lemons by noon for Potion Club 🍋' },
+      { sender: 'Gemma (Twins’ Mom)', text: 'WAIT is today Crazy Hair Day or Non-Uniform Day?! PLEASE HELP' },
     ],
     choices: [
       {
-        text: 'Answer Gemma calmly with the exact calendar PDF you somehow saved',
-        vibe: 'WhatsApp Saint • +50 Pts',
+        text: 'Send Gemma the exact school calendar PDF you somehow saved last September',
         pts: +50,
-        sanity: -8,
-        outcome: 'You are crowned Patron Saint of the Group Chat! Gemma offers to buy you wine! (+50 Mom Pts, -8 Sanity)',
+        sanity: -6,
+        outcome: 'You are crowned Patron Saint of the Group Chat! Gemma offers to buy you wine! (+50 Mom Pts, -6 Sanity)',
       },
       {
-        text: 'Reply “Wait… POTION CLUB?!” and watch the chat erupt into chaos',
-        vibe: 'Agent of Chaos • Fun & Honest',
+        text: 'Reply “Wait… POTION CLUB?!” and watch the entire chat erupt into panic',
         pts: +10,
-        sanity: +15,
-        outcome: '38 confused parents pile in. Brenda loses control of the thread. Glorious! (+10 Mom Pts, +15 Sanity)',
+        sanity: +16,
+        outcome: '38 confused parents pile in. Brenda loses control of the thread. Pure cinema! (+10 Mom Pts, +16 Sanity)',
       },
       {
-        text: 'Archive chat. Pretend your phone fell into a pond.',
-        vibe: 'Ghost Mode • +22 Sanity',
+        text: 'Archive chat. Pretend your phone fell into a duck pond.',
         pts: -10,
         sanity: +22,
-        outcome: 'What you don’t read can’t make you bake lemons at noon. (-10 Mom Pts, +22 Sanity)',
+        outcome: 'What you don’t read can’t make you source organic lemons at noon. (-10 Mom Pts, +22 Sanity)',
       },
     ],
   },
 ];
 
 export const STICKER_DEFS = {
+  early_bell: { emoji: '⏰', label: 'Beat the 8:30 Bell!' },
   sugar_goblin: { emoji: '🦖', label: 'Sugar Goblin Enabler' },
   chia_saint: { emoji: '🌿', label: 'Gwyneth-Approved Chef' },
-  bag_ninja: { emoji: '🎒', label: 'Backpack Packing Ninja' },
-  shoe_whisperer: { emoji: '👟', label: 'Wild Child Wrangler' },
-  clean_driver: { emoji: '🚗', label: 'School-Run Drift Queen' },
-  coffee_hero: { emoji: '☕', label: 'Caffeinated Survivor' },
+  ipad_diplomat: { emoji: '📱', label: 'Emergency iPad Strategist' },
+  cheese_rebel: { emoji: '🧀', label: 'Loose Cheese Rebel' },
+  caffeine_queen: { emoji: '⚡', label: 'Caffeinated Speedrunner' },
+  crisis_juggler: { emoji: '🔥', label: 'Overcooked Chaos Pro' },
   brenda_slayer: { emoji: '👑', label: 'Stood Up To Brenda' },
   fake_baker: { emoji: '🧁', label: 'Tupperware Decoy Pro' },
   insta_gold: { emoji: '📸', label: '#Blessed Gate Photo' },
@@ -449,17 +405,33 @@ export const ARCHETYPES = [
     id: 'mythical',
     emoji: '✨',
     title: 'The Mythical “Perfect Mom”',
-    check: (s) => s.momPoints >= 340 && s.sanity >= 55,
+    check: (s) => s.momPoints >= 340 && s.sanity >= 52 && s.kidsFed && s.bagsPacked && s.shoesDone,
     blurb:
-      'Wait… did you actually pull it off?! Clean bento boxes, smiling photo, AND your pulse is below 120?! Quick—screenshot this before someone finds a mouldy tangerine in the backpack.',
+      'Wait… you ACTUALLY did it?! Fed, shod, packed, beat the bell, AND your pulse is below 120?! Quick—screenshot this before someone finds a mouldy tangerine in the backpack.',
   },
   {
     id: 'gwyneth',
     emoji: '🌿',
     title: 'Gwyneth-Tier Illusionist',
-    check: (s) => s.momPoints >= 270 && s.sanity < 55,
+    check: (s) => s.momPoints >= 260 && s.sanity < 52,
     blurb:
-      'The school mums think your life is a linen-scented magazine spread. Nobody needs to know you ate cold toast crusts over the sink and are quietly dissociating in the car.',
+      'The school mums think your morning is a linen-scented magazine spread. Nobody needs to know you sprinted between boiling chia and untied shoelaces while quietly dissociating.',
+  },
+  {
+    id: 'ipad_tactician',
+    emoji: '📱',
+    title: 'Ruthless Triage Strategist',
+    check: (s) => s.usedIpadPacifier && s.sanity >= 55,
+    blurb:
+      'You understood the real secret of modern motherhood: sometimes you hand over the iPad, throw a cheese string in the bag, save your sanity, and get everyone to school smiling.',
+  },
+  {
+    id: 'sugar_wizard',
+    emoji: '🌪️',
+    title: 'Feral Sugar Enabler',
+    check: (s) => s.sugar >= 68,
+    blurb:
+      'Leo is currently orbiting the climbing frame at Mach 2 and kicked his own shoe off twice before 8:15 AM. Ms. Clara has already opened a draft email. At least breakfast took 0.9 seconds!',
   },
   {
     id: 'chaotic_good',
@@ -467,15 +439,7 @@ export const ARCHETYPES = [
     title: 'Chaotic Good Legend',
     check: (s) => s.sanity >= 68,
     blurb:
-      'Kids wore slightly odd socks, you protected your peace from Brenda, and somehow everyone arrived alive and giggling. Honestly? The REAL winner of Western motherhood.',
-  },
-  {
-    id: 'sugar_wizard',
-    emoji: '🌪️',
-    title: 'Feral Sugar Enabler',
-    check: (s) => s.sugar >= 70,
-    blurb:
-      'Leo is currently orbiting the playground climbing frame at Mach 2. Ms. Clara has already opened a draft email. At least breakfast took twelve seconds!',
+      'You dropped the impossible Pinterest standards, protected your peace from Brenda, and got two tiny humans out the door alive and giggling. Honestly? The REAL winner.',
   },
   {
     id: 'espresso',
@@ -483,7 +447,7 @@ export const ARCHETYPES = [
     title: 'Iced Coffee Survivalist',
     check: (s) => s.sanity < 45,
     blurb:
-      'Powered entirely by lukewarm caffeine, dry shampoo, and pure maternal adrenaline. You dragged two tiny hurricanes across the finish line by sheer willpower.',
+      'Powered entirely by lukewarm caffeine, dry shampoo, and sheer maternal willpower. You dragged two miniature hurricanes across the finish line.',
   },
   {
     id: 'relatable',
@@ -491,7 +455,7 @@ export const ARCHETYPES = [
     title: 'Gloriously Real Mom',
     check: () => true,
     blurb:
-      'Not Pinterest-perfect, not total anarchy—just hilarious, scrappy, loving chaos. The kids are at school, the bell rang, and you officially earned a hot drink.',
+      'Not Pinterest-perfect, not total anarchy—just hilarious, scrappy, loving triage. The bell rang, the kids are inside, and you officially earned a hot drink.',
   },
 ];
 
